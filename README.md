@@ -13,13 +13,7 @@ ZimaOS / modern v2 clients:
 https://cdn.jsdelivr.net/gh/Snootjrtwk/zimaos-appstore@gh-pages/store.json
 ```
 
-Legacy v1 / zip clients:
-
-```text
-https://cdn.jsdelivr.net/gh/Snootjrtwk/zimaos-appstore@gh-pages/store/main.zip
-```
-
-The build also publishes the source archive:
+Legacy / source archive clients:
 
 ```text
 https://github.com/Snootjrtwk/zimaos-appstore/archive/refs/heads/main.zip
@@ -45,4 +39,4 @@ store-config.json
 supported-languages.json
 ```
 
-Pushes to `main` build the v2 `dist/` and legacy `store/main.zip`, then publish them to the `gh-pages` branch.
+Pushes to `main` build the v2 `dist/` and publish it to the `gh-pages` branch.
