@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "store_id": "tommys-casaos-appstore",
+  "name": {
+    "en_US": "Tommy's Casaos App store"
+  },
+  "description": {
+    "en_US": "A personal ZimaOS/CasaOS app store featuring Degoog and Silo."
+  },
+  "maintainer": "Snootjrtwk",
+  "url": "https://github.com/Snootjrtwk/zimaos-appstore"
+}
