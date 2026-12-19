@@ -1,0 +1,64 @@
+name: degoog
+services:
+  degoog:
+    image: ghcr.io/degoog-org/degoog:latest@sha256:ffb9e22fd2a223c51578042264d721cfa922733a93dd1dbece3779bab5dbf5ec
+    restart: unless-stopped
+    depends_on:
+      degoog-postgres:
+        condition: service_healthy
+      degoog-valkey:
+        condition: service_started
+    ports:
+      - "4444:4444"
+    environment:
+      DEGOOG_POSTGRES: postgresql://degoog:changeme@degoog-postgres:5432/degoog
+      DEGOOG_PUBLIC_INSTANCE: "false"
+      DEGOOG_VALKEY_URL: redis://degoog-valkey:6379
+    volumes:
+      - /DATA/AppData/$AppID/data:/app/data
+
+  degoog-postgres:
+    image: postgres:17-alpine@sha256:9124959a4a853dcfc415b43f7f57ba1b40cb44358498014d61bcc5dfc44e0767
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: degoog
+      POSTGRES_USER: degoog
+      POSTGRES_PASSWORD: changeme
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    user: "70:70"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U degoog -d degoog"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  degoog-valkey:
+    image: valkey/valkey:8-alpine@sha256:9855a67839f205200ab24c5de869876b18adea30d9c33e59e137c14a8e5fbb8d
+    command: ["valkey-server", "--save", "", "--appendonly", "no"]
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  postgres-data:
+
+x-casaos:
+  id: org.degoog.degoog
+  main: degoog
+  index: /
+  port_map: "4444"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/Snootjrtwk/zimaos-appstore@gh-pages/apps/org.degoog.degoog/assets/icon.png
+  title:
+    en_US: Degoog
+  version: "1.3.0"

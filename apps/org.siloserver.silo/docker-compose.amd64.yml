@@ -1,0 +1,42 @@
+name: silo
+services:
+  silo:
+    image: ghcr.io/silo-server/silo-server:latest@sha256:19e7f2273f2472232c94c42994977d4de4a300216b9b5b60104aca73b0b84641
+    restart: unless-stopped
+    stop_grace_period: 2m
+    cap_add:
+      - NET_ADMIN
+    environment:
+      PORT: "8080"
+      JF_PORT: "8096"
+      ABS_PORT: "13378"
+      ENABLE_REDIS: "true"
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Etc/UTC"
+      # Replace this default with: openssl rand -base64 48
+      # Back it up separately; it is required to decrypt saved secrets.
+      SECRET_KEY: "change-this-secret-key-before-exposing-silo-to-the-internet"
+    ports:
+      - "8090:8080"
+      - "8096:8096"
+      - "13378:13378"
+    volumes:
+      - /DATA/AppData/$AppID/config:/config
+      - /DATA/Media:/mnt/media:ro
+      - /DATA/AppData/$AppID/transcode:/tmp/silo-transcode
+      - /DATA/AppData/$AppID/download-artifacts:/tmp/silo-download-artifacts
+    # Intel or AMD hardware transcoding (VA-API / Quick Sync): uncomment.
+    # devices:
+    #   - /dev/dri:/dev/dri
+
+x-casaos:
+  id: org.siloserver.silo
+  main: silo
+  index: /
+  port_map: "8090"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/Snootjrtwk/zimaos-appstore@gh-pages/apps/org.siloserver.silo/assets/icon.png
+  title:
+    en_US: Silo
+  version: "build-3560"

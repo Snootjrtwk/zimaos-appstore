@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-19T10:32:57Z",
+  "app_count": 2,
+  "base_url": "https://cdn.jsdelivr.net/gh/Snootjrtwk/zimaos-appstore@gh-pages",
+  "apps": [
+    {
+      "id": "org.degoog.degoog",
+      "title": "Degoog",
+      "tagline": "Self-hosted search engine aggregator with plugins and extensions.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Snootjrtwk",
+      "developer": "degoog-org",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/org.degoog.degoog/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/org.degoog.degoog/docker-compose.yml",
+      "meta_url": "/apps/org.degoog.degoog/meta.json",
+      "content_hash": "7cc62a79",
+      "version": "1.3.0"
+    },
+    {
+      "id": "org.siloserver.silo",
+      "title": "Silo",
+      "tagline": "Self-hosted media server for films, series, audiobooks, ebooks, podcasts, and manga.",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Snootjrtwk",
+      "developer": "Silo-Server",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/org.siloserver.silo/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/org.siloserver.silo/docker-compose.yml",
+      "meta_url": "/apps/org.siloserver.silo/meta.json",
+      "content_hash": "bf10bb14"
+    }
+  ]
+}
